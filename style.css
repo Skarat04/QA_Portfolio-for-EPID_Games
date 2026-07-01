@@ -1,3 +1,24 @@
+@font-face {
+    font-family: 'FGApixel';
+    src: url('./fonts/FGApixel.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FGApixelBold';
+    src: url('./fonts/FGApixelBold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'PF스타더스트';
+    src: url('./fonts/PF스타더스트.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,7 +28,7 @@
 body.dark-mode {
     background-color: #121212;
     color: #ffffff;
-    font-family: 'FGApixel', 'PF스타더스트', sans-serif;
+    font-family: 'FGApixel', 'PF스타더스트', monospace, sans-serif;
     overflow: hidden;
 }
 
@@ -122,7 +143,7 @@ li {
 
 .qa-title {
     font-size: 40pt;
-    font-family: 'FGApixelBold', 'PF스타더스트', sans-serif;
+    font-family: 'FGApixelBold', 'PF스타더스트', monospace, sans-serif;
 }
 
 .qa-disclaimer {
