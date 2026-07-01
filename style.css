@@ -1,0 +1,644 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: 'FGApixel', 'PF스타더스트', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    height: 100vh;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    height: 100vh;
+
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.container::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start;
+    padding: 40px;
+    border-bottom: 1px solid #222;
+}
+
+.glitch-title {
+    font-size: 80pt;
+    font-family: "FGApixelBold";
+    position: relative;
+    color: #fff;
+    letter-spacing: 3px;
+    animation: glitch 1s linear infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px -2px #ff00aa, -2px 2px #00ffaa; }
+    25% { text-shadow: -2px 2px #ff00aa, 2px -2px #00ffaa; }
+    50% { text-shadow: 2px 2px #ff00aa, -2px -2px #00ffaa; }
+    75% { text-shadow: -2px -2px #ff00aa, 2px 2px #00ffaa; }
+    100% { text-shadow: 2px -2px #ff00aa, -2px 2px #00ffaa; }
+}
+
+.subtitle {
+    color: #888;
+    margin-top: 20px;
+    font-size: 20pt;
+}
+
+.scroll-hint {
+    margin-top: 50px;
+    color: #444;
+    font-size: 15pt;
+}
+
+.mock-image {
+    background: #333;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    border-radius: 5px;
+    color: #666;
+}
+
+li {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* 도트 이미지 선명도 최적화 */
+.project-image {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+
+    border: 2px solid #222;
+    transition: border-color 0.3s ease;
+}
+
+.project-image:hover {
+    border-color: #00ffaa;
+}
+
+.project-visual img.project-image {
+    background: #181818;
+    border: 1px solid #2a2a2a;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* 3번 슬라이드 전용 실전 디버깅 레이아웃 */
+.qa-section-title {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.qa-title {
+    font-size: 40pt;
+    font-family: 'FGApixelBold', 'PF스타더스트', sans-serif;
+}
+
+.qa-disclaimer {
+    font-size: 11pt;
+    color: #ff3366;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
+
+.qa-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.qa-card {
+    background: #1a1a1a;
+    border-left: 4px solid #00ffaa;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qa-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 170, 0.15);
+}
+
+.qa-card-header {
+    background: #222;
+    padding: 10px 20px;
+    font-size: 18pt;
+    font-weight: bold;
+    color: #00ffaa;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.qa-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.qa-line {
+    font-size: 14pt;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.qa-line strong {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.tag-ai {
+    display: inline-block;
+    background: #ff3366;
+    color: #fff;
+    font-size: 12pt;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-right: 8px;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+.tag-me {
+    display: inline-block;
+    background: #00ffaa;
+    color: #000;
+    font-size: 12pt;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-right: 8px;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+/* 타임라인 전체를 감싸는 세로 축 라인 연출 */
+.qa-timeline-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    max-width: 900px;
+    border-left: 2px dashed #333;
+    padding-left: 30px;
+    margin-top: 30px;
+}
+
+/* 각 단계를 나타내는 독립된 카드 디자인 */
+.timeline-node {
+    background: #1a1a1a;
+    border-radius: 6px;
+    border: 1px solid #262626;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 마우스를 올렸을 때 네온 반응 효과 */
+.timeline-node:hover {
+    transform: translateX(6px);
+    border-color: #ff3366;
+    box-shadow: 0 6px 24px rgba(255, 51, 102, 0.15);
+}
+
+/* 마지막 FINAL RESOLUTION 승리 카드는 초록색 네온으로 차별화 */
+.timeline-node:has(.status-me):hover {
+    border-color: #00ffaa;
+    box-shadow: 0 6px 24px rgba(0, 255, 170, 0.2);
+}
+
+.node-header {
+    padding: 12px 20px;
+    font-size: 18pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+/* 카드 내부 본문 텍스트 공간 */
+.node-body {
+    padding: 22px 24px;
+    background: #161616;
+}
+
+/* 가독성을 높인 줄간격 및 글자 크기 선언 */
+.node-text {
+    font-size: 14pt;
+    line-height: 1.75;
+    color: #cccccc;
+    letter-spacing: 0.3px;
+}
+
+/* 핵심 유니티 용어 강조 하이라이팅 효과 */
+.node-text strong {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 유니티 코드 단락 강조 */
+.node-text code {
+    font-family: 'Consolas', monospace;
+    background: #000000;
+    color: #ffb86c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 18px;
+    margin: 0 2px;
+}
+
+/* STEP 상태별 컬러 테마 최적화 */
+.status-bug {
+    background: #2d1919;
+    color: #ff5555;
+}
+
+.status-ai {
+    background: #24192d;
+    color: #bd93f9;
+}
+
+.status-crash {
+    background: #2d2419;
+    color: #ffb86c;
+}
+
+.status-me {
+    background: #192d21;
+    color: #00ffaa;
+}
+
+.project-header {
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.project-tagline {
+    font-size: 14pt;
+    color: #00ffaa;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.project-layout {
+    display: flex;
+    gap: 50px;
+    /* 왼쪽 이미지와 오른쪽 텍스트 사이의 넓은 공간 */
+    width: 100%;
+    max-width: 1100px;
+    align-items: center;
+}
+
+.project-visual {
+    flex: 1.2;
+    /* 이미지 공간을 살짝 더 넓게 할당 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.visual-caption {
+    font-size: 12pt;
+    color: #0fa;
+    margin-top: 30px;
+    letter-spacing: 0.5px;
+}
+
+.project-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.info-cluster h3 {
+    font-size: 20pt;
+    color: #ffffff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.info-cluster h4 {
+    font-size: 20pt;
+    color: #ff3366;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.info-desc {
+    font-size: 12pt;
+    line-height: 1.7;
+    color: #aaaaaa;
+}
+
+.capability-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.capability-list li {
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #cccccc;
+    position: relative;
+    padding-left: 15px;
+}
+
+/* 리스트 앞에 미래지향적인 커서 포인터 추가 */
+.capability-list li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: #00ffaa;
+    font-weight: bold;
+}
+
+.capability-list li strong {
+    color: #ffffff;
+    background: rgba(0, 255, 170, 0.05);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* 도트 타이틀 로고가 웹에서 흐려지지 않게 선명도 강제 지정 */
+.project-title-wrapper {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.game-title-logo {
+    width: 100%;
+    height: auto;
+
+    /* 브라우저 도트 렌더링 칼 선명도 최적화 */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    /* 도트 로고 뒤에 은은한 그림자 효과 */
+}
+
+/* 기믹 설명 가독성 향상을 위한 미세 튜닝 */
+.capability-list li u {
+    text-decoration: none;
+    border-bottom: 1px dashed #00ffaa;
+    color: #00ffaa;
+}
+
+.info-desc strong {
+    color: #d9a066;
+    background: rgba(217, 160, 102, 0.08);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* 적군 알고리즘 터미널 스타일 디자인 */
+.algorithm-terminal {
+    background: #0d0d0d;
+    border: 1px solid #222;
+    border-radius: 4px;
+    padding: 15px;
+    font-family: 'Consolas', monospace;
+    margin-top: 10px;
+}
+
+.term-cyan {
+    color: #00ffaa;
+    font-weight: bold;
+}
+
+.term-purple {
+    color: #bd93f9;
+    font-weight: bold;
+}
+
+.term-yellow {
+    color: #f1fa8c;
+    font-weight: bold;
+}
+
+.term-green {
+    color: #50fa7b;
+    font-weight: bold;
+}
+
+.term-red {
+    color: #ff5555;
+    font-weight: bold;
+}
+
+#slide2,
+#slide3 {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+#slide4,
+#slide5,
+#slide6,
+#slide7 {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+#slide2::-webkit-scrollbar,
+#slide3::-webkit-scrollbar,
+#slide4::-webkit-scrollbar,
+#slide5::-webkit-scrollbar,
+#slide6::-webkit-scrollbar,
+#slide7::-webkit-scrollbar {
+    display: none;
+}
+
+.scan-priority-bar {
+    background: #251b1b;
+    border: 1px dashed #ff5555;
+    color: #ff5555;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-top: 10px;
+    font-family: 'Consolas', monospace;
+    display: inline-block;
+}
+
+/* 4개의 적군 카드가 2x2 격자로 예쁘게 배치되도록 그리드 선언 */
+.monster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 20px;
+}
+
+.monster-card {
+    background: #161616;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
+}
+
+.monster-card:hover {
+    transform: translateY(-2px);
+    border-color: #00ffaa;
+    box-shadow: 0 6px 20px rgba(0, 255, 170, 0.1);
+}
+
+/* 도트 이미지가 들어가는 둥근 아바타 서클 공간 */
+.monster-avatar {
+    width: 150px;
+    height: 150px;
+    background: #0d0d0d;
+    border-radius: 6px;
+    border: 1px solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.monster-avatar img {
+    width: auto;
+    height: 100%; /* 박스 세로 크기에 맞춰 이미지를 꽉 채움 */
+    max-width: 100%;
+    object-fit: contain; /* 이미지 비율이 깨지지 않도록 강제 정렬 */
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.monster-details {
+    flex: 1;
+}
+
+.monster-details h5 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.monster-details h5 span {
+    font-size: 20px;
+    color: #ff3366;
+    background: rgba(255, 51, 102, 0.08);
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+}
+
+.m-desc {
+    font-size: 15px;
+    color: #888;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.m-logic {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.m-logic li {
+    font-size: 14px;
+    color: #bbbbbb;
+    font-family: 'Consolas', 'Pretendard', monospace;
+    position: relative;
+    padding-left: 12px;
+}
+
+.m-logic li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #00ffaa;
+}
+
+.title-wrapper {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-card {
+    background: #161616;
+    border: 1px solid #262626;
+    border-radius: 6px;
+    padding: 25px 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: border-color 0.3s ease;
+}
+
+.profile-card:hover {
+    border-color: #00ffaa;
+}
+
+.profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
