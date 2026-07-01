@@ -336,6 +336,49 @@
             </div>
         </section>
 
+        <!-- 8번 슬라이드: QA 실전 테스트 -->
+        <section class="slide" id="slide8">
+            <div class="qa-card" style="margin-top: 40px; border-color: #ff0055;">
+                <div class="qa-card-header" style="color: #ff0055; border-bottom: 1px solid rgba(255, 0, 85, 0.2);">
+                    CRITICAL_THINKING: 신작 [트릭컬 파티마] 기획 결함 선제 타격
+                </div>
+                <div class="qa-card-body">
+                    <p style="color: #fff; font-weight: bold; font-family: 'Courier New', monospace;">
+                        > 대화형 AI의 대리 작성을 전면 거부하고, 본 지원자의 CS 지식과 Unity 1인 개발 경험을 바탕으로 가상 기획서의 치명적 결함을 직접 도출하고 대안을 설계한 실전 기록입니다.
+                    </p>
+            
+                    <!-- 시스템 A 검증 로그 -->
+                    <div class="qa-line" style="margin-top: 15px;"><span style="color: #ff0055; font-weight: bold;">[시스템 A: 워프 드라이브 턴 연산 결함]</span></div>
+                    <div style="padding-left: 20px; color: #ccc; line-height: 1.7; font-size: 14pt;">
+                        • <span style="color: #ff0055;">클라이언트 의존성 리스크</span>: 턴 게이지 변수가 현실 시간의 흐름(실시간)에 동기화될 경우, 네트워크 레이턴시나 메모리 변조를
+                        악용한 '무한 턴 독점' 어뷰징 취약점 적발.<br>
+                        • <span style="color: #ff0055;">정렬 알고리즘 예외</span>: 동일 속도 스탯 캐릭터 동시 발생 시, 우선순위(Sorting) 기준 누락으로 인한 데이터 인덱스 충돌
+                        및 유니티 런타임 먹통 예견.<br>
+                        • <span style="color: #ff0055;">수학적 수치 손실 모순 (QA 제안 포함)</span>: 초과 게이지(예: 150) 도달 시 0으로 밀어버리는 기획은 속도가 빠른
+                        캐릭터의 스탯 효율을 증발시키는 구조적 모순 발생. <br><span style="color: #00ffaa;">[대안 제시]</span> 게이지를 0으로 초기화하는 대신 <span
+                            style="color: #00b4ff;">[현재 게이지 - 100]</span>의 잔여값을 다음 턴으로 이월(Carry-over)하는 로직으로 기획 역제안서 작성 가능.
+                    </div>
+            
+                    <!-- 시스템 B 검증 로그 -->
+                    <div class="qa-line" style="margin-top: 20px;"><span style="color: #ff0055; font-weight: bold;">[시스템 B: 자동 탐사 배정 로직 결함]</span></div>
+                    <div style="padding-left: 20px; color: #ccc; line-height: 1.7; font-size: 14pt;">
+                        • <span style="color: #ff0055;">경계값 오류(Boundary Value)</span>: 하한선(최저 캐릭터 수) 미정의로 인해 '0명 배치' 패킷 송신 시 재화가 무한
+                        수급될 수 있는 기획적 결함 선제 차단.<br>
+                        • <span style="color: #ff0055;">NullReferenceException 크래시</span>: 보유 캐릭터가 6명 미만인 유저 세그먼트 고려 누락. '일괄 배치' 클릭
+                        시 빈 슬롯에 무방비하게 <span style="color: #00b4ff;">Null</span> 값이 채워져 서버/클라이언트 연동 중 시스템 크래시(튕김 현상)가 터지는 아키텍처적 결함을
+                        정확히 규명.
+                    </div>
+
+                    <div class="tc-link-container" style="margin-top: 30px; text-align: center;">
+                        <a href="https://docs.google.com/spreadsheets/d/1j4TAcbpXg-hlN0F1sxI3cLT2shq9x903liIy-BtGMKs/edit?usp=sharing" target="_blank" class="terminal-btn">
+                            [실전 QA 가상 테스트 문서 확인]
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
     </div>
     <script src="script.js"></script>
 </body>

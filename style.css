@@ -520,7 +520,8 @@ li {
 #slide4,
 #slide5,
 #slide6,
-#slide7 {
+#slide7,
+#slide8 {
     justify-content: flex-start;
     overflow-y: auto;
     padding-top: 80px;
@@ -532,7 +533,8 @@ li {
 #slide4::-webkit-scrollbar,
 #slide5::-webkit-scrollbar,
 #slide6::-webkit-scrollbar,
-#slide7::-webkit-scrollbar {
+#slide7::-webkit-scrollbar,
+#slide8::-webkit-scrollbar {
     display: none;
 }
 
@@ -673,4 +675,38 @@ li {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+/* 리다이렉트 버튼 컨테이너 여백 */
+.tc-link-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+/* 터미널 스타일 리다이렉트 버튼 */
+.terminal-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 12pt;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #00ffaa;
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid rgba(0, 255, 170, 0.4);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+/* 마우스 호버(Hover) 시 네온 불빛 효과 */
+.terminal-btn:hover {
+    background: rgba(0, 255, 170, 0.1);
+    border-color: #00ffaa;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+    text-shadow: 0 0 5px #00ffaa;
 }
