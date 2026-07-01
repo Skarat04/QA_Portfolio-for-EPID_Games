@@ -1,14 +1,14 @@
 @font-face {
     font-family: 'FGApixel';
-    src: url('./fonts/FGApixel.ttf') format('truetype');
+    src: url('./fonts/fgapixel.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'FGApixelBold';
-    src: url('./fonts/FGApixelBold.ttf') format('truetype');
-    font-weight: normal;
+    src: url('./fonts/fgapixelbold.ttf') format('truetype');
+    font-weight: bold;
     font-style: normal;
 }
 
