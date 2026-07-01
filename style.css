@@ -113,12 +113,11 @@ li {
     image-rendering: crisp-edges;
 }
 
-/* 3번 슬라이드 전용 실전 디버깅 레이아웃 */
 .qa-section-title {
     text-align: center;
     margin-bottom: 30px;
     width: 100%;
-    max-width: 900px;
+    max-width: 1200px;
 }
 
 .qa-title {
@@ -170,7 +169,40 @@ li {
     padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
+}
+
+.qa-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+/* 개별 태그 공통 스타일 (터미널 칩 디자인) */
+.qa-keywords span {
+    font-size: 12pt;
+    font-family: 'Courier New', Courier, monospace;
+    /* 고정폭 글꼴로 개발자 감성 추가 */
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    /* 영문일 경우 대문자 변환 */
+}
+
+/* 일반 테크니컬 QA 태그 (초록색 테두리) */
+.tag-key-ed {
+    background: rgba(0, 255, 170, 0.1);
+    color: #00ffaa;
+    border: 1px solid rgba(0, 255, 170, 0.3);
+}
+
+/* AI 협업 및 검증 관련 태그 (시안/하늘색 테두리로 차별화) */
+.tag-key-ai {
+    background: rgba(0, 180, 255, 0.1);
+    color: #00b4ff;
+    border: 1px solid rgba(0, 180, 255, 0.3);
 }
 
 .qa-line {
